@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="card">
+        <h1>Guess the Number</h1>
+        <p>Guess a number between 1 and 100</p>
+        <input type="number" id="place" placeholder="Enter your guess">
+        <button id="guess">Guess</button>
+        <p id="result"></p>
+        <button id="reset">
+            Reset and start over.
+        </button>
+        <p id="attempts"></p>
+        <p id="trueone"></p>
+    </div>
+</body>
+<script>
+    let attempts=10;
+    let num=Math.round(Math.random()*100+1);
+    document.getElementById("reset").addEventListener("click",()=>{
+        attempts=10;
+        document.getElementById("trueone").innerHTML="The number was "+num;
+        document.getElementById("result").innerHTML="";
+        num=Math.round(Math.random()*100+1);
+        document.getElementById("attempts").innerHTML="You have "+attempts+" attempts left";
+    })
+
+    document.getElementById("guess").addEventListener("click",()=>{
+        if (attempts <= 0) 
+        {
+        document.getElementById("result").innerHTML = "Game over. Please reset to play again.";
+        return;
+        }   
+        const userNumber=document.getElementById("place").value;
+        document.getElementById("place").value="";
+       //attempts--;
+        document.getElementById("attempts").innerHTML="You have "+attempts+" attempts left";
+        if(attempts==0)
+        {
+            document.getElementById("result").innerHTML="You have no attempts left";
+            document.getElementById("trueone").innerHTML="The number was "+num;
+            attempts=0;
+        }
+        if(userNumber<1 || userNumber>100)
+        {
+            document.getElementById("result").innerHTML="Please enter a number between 1 and 100";
+            attempts--;
+        }
+        else if(userNumber==num)
+        {
+            document.getElementById("result").innerHTML="You guessed it right!";
+            document.getElementById("trueone").innerHTML="The number was "+num;
+            attempts=0;
+        }
+        else 
+        {
+            attempts--;
+            if(attempts <= 0)
+            {
+                document.getElementById("result").innerHTML = "Game over. Please reset to play again.";
+                document.getElementById("trueone").innerHTML="The number was "+num;
+            }
+            else
+            {
+            if(userNumber<num)
+            {
+                document.getElementById("result").innerHTML="Your guess is too low";
+            }
+            else
+            {
+                document.getElementById("result").innerHTML="Your guess is too high";
+            }
+        }
+        }
+    })
+    
+
+</script>
+</html>
